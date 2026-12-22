@@ -1,0 +1,9 @@
+@font-face {
+    font-family: "Space Grotesk";
+    // El navegador resuelve esta ruta desde css/style.css, no desde este parcial.
+    src: url("../assets/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");
+    // La fuente variable incluye los pesos intermedios entre 300 y 700.
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+}
