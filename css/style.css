@@ -171,8 +171,17 @@ body {
   font-weight: 500;
 }
 
+.redes {
+  display: flex;
+  gap: 2px;
+}
+
 .enlace-social {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   color: #ffffff;
 }
 .enlace-social:hover, .enlace-social:focus-visible {
@@ -180,24 +189,76 @@ body {
 }
 
 .icono-social {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   background-color: currentColor;
-  mask-position: center;
-  mask-repeat: no-repeat;
-  mask-size: contain;
+  -webkit-mask-position: center;
+          mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+          mask-size: contain;
 }
 .icono-social--github {
-  mask-image: url("../assets/icons/github.svg");
+  -webkit-mask-image: url("../assets/icons/github.svg");
+          mask-image: url("../assets/icons/github.svg");
 }
 .icono-social--frontend-mentor {
-  mask-image: url("../assets/icons/frontend-mentor.svg");
+  -webkit-mask-image: url("../assets/icons/frontend-mentor.svg");
+          mask-image: url("../assets/icons/frontend-mentor.svg");
 }
 .icono-social--linkedin {
-  mask-image: url("../assets/icons/linkedin.svg");
+  -webkit-mask-image: url("../assets/icons/linkedin.svg");
+          mask-image: url("../assets/icons/linkedin.svg");
 }
 .icono-social--twitter {
-  mask-image: url("../assets/icons/twitter.svg");
+  -webkit-mask-image: url("../assets/icons/twitter.svg");
+          mask-image: url("../assets/icons/twitter.svg");
 }
 
-/*# sourceMappingURL=style.css.map */
+@media (min-width: 768px) {
+  .redes {
+    gap: 12px;
+  }
+  .icono-social {
+    width: 24px;
+    height: 24px;
+  }
+}
+.cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 20px;
+  max-width: 1110px;
+  margin-inline: auto;
+}
+
+.marca {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.75px;
+}
+
+@media (min-width: 768px) {
+  .cabecera {
+    flex-direction: row;
+    justify-content: space-between;
+    width: calc(100% - 60px);
+    padding-top: 24px;
+  }
+  .marca {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+}
+@media (min-width: 1200px) {
+  .cabecera {
+    padding-top: 34px;
+  }
+  .cabecera .redes {
+    margin-right: 20px;
+  }
+}/*# sourceMappingURL=style.css.map */

@@ -1,8 +1,18 @@
 @use "../abstracts/variables" as v;
 
+.redes {
+    display: flex;
+    gap: 2px;
+}
+
 .enlace-social {
+    // Ampliamos la zona que se puede pulsar sin agrandar el dibujo.
     display: inline-flex;
-    color: v.$texto-principal;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: v.$color-texto-principal;
 
     // El símbolo & representa al enlace en ambos estados.
     &:hover,
@@ -12,8 +22,8 @@
 }
 
 .icono-social {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
 
     // La máscara recorta el fondo con la silueta del SVG.
     // currentColor toma el color que el icono hereda del enlace.
@@ -36,5 +46,16 @@
 
     &--twitter {
         mask-image: url("../assets/icons/twitter.svg");
+    }
+}
+
+@media (min-width: 768px) {
+    .redes {
+        gap: 12px;
+    }
+
+    .icono-social {
+        width: 24px;
+        height: 24px;
     }
 }
