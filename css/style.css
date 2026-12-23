@@ -192,28 +192,21 @@ body {
   width: 20px;
   height: 20px;
   background-color: currentColor;
-  -webkit-mask-position: center;
-          mask-position: center;
-  -webkit-mask-repeat: no-repeat;
-          mask-repeat: no-repeat;
-  -webkit-mask-size: contain;
-          mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
 }
 .icono-social--github {
-  -webkit-mask-image: url("../assets/icons/github.svg");
-          mask-image: url("../assets/icons/github.svg");
+  mask-image: url("../assets/icons/github.svg");
 }
 .icono-social--frontend-mentor {
-  -webkit-mask-image: url("../assets/icons/frontend-mentor.svg");
-          mask-image: url("../assets/icons/frontend-mentor.svg");
+  mask-image: url("../assets/icons/frontend-mentor.svg");
 }
 .icono-social--linkedin {
-  -webkit-mask-image: url("../assets/icons/linkedin.svg");
-          mask-image: url("../assets/icons/linkedin.svg");
+  mask-image: url("../assets/icons/linkedin.svg");
 }
 .icono-social--twitter {
-  -webkit-mask-image: url("../assets/icons/twitter.svg");
-          mask-image: url("../assets/icons/twitter.svg");
+  mask-image: url("../assets/icons/twitter.svg");
 }
 
 @media (min-width: 768px) {
@@ -308,10 +301,8 @@ body {
   width: 174px;
   height: 383px;
   padding-top: 141px;
-  -o-object-fit: cover;
-     object-fit: cover;
-  -o-object-position: center top;
-     object-position: center top;
+  object-fit: cover;
+  object-position: center top;
   background: linear-gradient(transparent, #242424);
 }
 
@@ -327,11 +318,9 @@ body {
 }
 
 .nombre {
-  -webkit-text-decoration: underline #4ee1a0 4px;
-          text-decoration: underline #4ee1a0 4px;
+  text-decoration: underline #4ee1a0 4px;
   text-underline-offset: 6px;
-  -webkit-text-decoration-skip-ink: none;
-          text-decoration-skip-ink: none;
+  text-decoration-skip-ink: none;
 }
 
 .descripcion {
@@ -414,4 +403,71 @@ body {
   .descripcion {
     margin-block: 43px 66px;
   }
-}/*# sourceMappingURL=style.css.map */
+}
+.habilidades {
+  margin-top: 80px;
+  padding: 0 16px 80px;
+  background: url("../assets/images/anillos.svg") no-repeat right -344px bottom 16px;
+}
+
+.lista-habilidades {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 25px;
+  max-width: 1110px;
+  margin-inline: auto;
+  padding-block: 40px;
+  border-block: 1px solid #ffffff;
+  text-align: center;
+}
+
+.habilidad {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -1px;
+}
+
+.experiencia {
+  color: #d9d9d9;
+  line-height: 26px;
+}
+
+@media (min-width: 768px) {
+  .habilidades {
+    margin-top: 60px;
+    padding: 0 32px 100px;
+    background-position: right -332px bottom 32px;
+  }
+  .lista-habilidades {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 52px;
+    padding-block: 52px 0;
+    border-bottom: 0;
+    text-align: left;
+  }
+  .habilidad {
+    font-size: 48px;
+    line-height: 56px;
+    letter-spacing: -1.5px;
+  }
+  .experiencia {
+    margin-top: 14px;
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+@media (min-width: 1200px) {
+  .habilidades {
+    margin-top: 104px;
+    padding-bottom: 140px;
+    background-position: right -239px bottom 85px;
+  }
+  .lista-habilidades {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 58px 30px;
+    padding-top: 72px;
+  }
+}
+
+/*# sourceMappingURL=style.css.map */

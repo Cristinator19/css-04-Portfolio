@@ -1,0 +1,74 @@
+@use "../abstracts/variables" as v;
+
+// El fondo llega al borde de la pantalla, pero la lista tiene márgenes laterales.
+.habilidades {
+    margin-top: 80px;
+    padding: 0 16px 80px;
+    background: url("../assets/images/anillos.svg") no-repeat right -344px bottom 16px;
+}
+
+.lista-habilidades {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 25px;
+    max-width: 1110px;
+    margin-inline: auto;
+    padding-block: 40px;
+    border-block: 1px solid v.$color-texto-principal;
+    text-align: center;
+}
+
+.habilidad {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
+    letter-spacing: -1px;
+}
+
+.experiencia {
+    color: v.$color-texto-secundario;
+    line-height: 26px;
+}
+
+@media (min-width: 768px) {
+    .habilidades {
+        margin-top: 60px;
+        padding: 0 32px 100px;
+        background-position: right -332px bottom 32px;
+    }
+
+    .lista-habilidades {
+        // Cada div ocupa una celda y mantiene juntos el nombre y la experiencia.
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 52px;
+        padding-block: 52px 0;
+        border-bottom: 0;
+        text-align: left;
+    }
+
+    .habilidad {
+        font-size: 48px;
+        line-height: 56px;
+        letter-spacing: -1.5px;
+    }
+
+    .experiencia {
+        margin-top: 14px;
+        font-size: 18px;
+        line-height: 28px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .habilidades {
+        margin-top: 104px;
+        padding-bottom: 140px;
+        background-position: right -239px bottom 85px;
+    }
+
+    .lista-habilidades {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 58px 30px;
+        padding-top: 72px;
+    }
+}
