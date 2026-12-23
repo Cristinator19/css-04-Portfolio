@@ -171,4 +171,33 @@ body {
   font-weight: 500;
 }
 
+.enlace-social {
+  display: inline-flex;
+  color: #ffffff;
+}
+.enlace-social:hover, .enlace-social:focus-visible {
+  color: #4ee1a0;
+}
+
+.icono-social {
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+.icono-social--github {
+  mask-image: url("../assets/icons/github.svg");
+}
+.icono-social--frontend-mentor {
+  mask-image: url("../assets/icons/frontend-mentor.svg");
+}
+.icono-social--linkedin {
+  mask-image: url("../assets/icons/linkedin.svg");
+}
+.icono-social--twitter {
+  mask-image: url("../assets/icons/twitter.svg");
+}
+
 /*# sourceMappingURL=style.css.map */

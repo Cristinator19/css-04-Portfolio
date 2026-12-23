@@ -1,0 +1,40 @@
+@use "../abstracts/variables" as v;
+
+.enlace-social {
+    display: inline-flex;
+    color: v.$texto-principal;
+
+    // El símbolo & representa al enlace en ambos estados.
+    &:hover,
+    &:focus-visible {
+        color: v.$acento;
+    }
+}
+
+.icono-social {
+    width: 24px;
+    height: 24px;
+
+    // La máscara recorta el fondo con la silueta del SVG.
+    // currentColor toma el color que el icono hereda del enlace.
+    background-color: currentColor;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+
+    &--github {
+        mask-image: url("../assets/icons/github.svg");
+    }
+
+    &--frontend-mentor {
+        mask-image: url("../assets/icons/frontend-mentor.svg");
+    }
+
+    &--linkedin {
+        mask-image: url("../assets/icons/linkedin.svg");
+    }
+
+    &--twitter {
+        mask-image: url("../assets/icons/twitter.svg");
+    }
+}
