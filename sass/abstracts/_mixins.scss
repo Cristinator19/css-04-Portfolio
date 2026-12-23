@@ -1,0 +1,19 @@
+@use "variables" as v;
+
+// El selector que incluya este mixin recibirá también los estados de interacción.
+@mixin button() {
+    display: inline-block;
+    padding-bottom: 10px;
+    border-bottom: 2px solid v.$acento;
+    color: v.$color-texto-principal;
+    font-weight: 700;
+    line-height: 26px;
+    letter-spacing: 2.3px;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    &:hover,
+    &:focus-visible {
+        color: v.$acento;
+    }
+}
