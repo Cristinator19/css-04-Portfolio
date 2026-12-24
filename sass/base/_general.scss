@@ -1,9 +1,11 @@
-// Cada archivo carga los módulos que necesita. Usamos "v" como abreviatura de variables.
-@use "../abstracts/variables" as v;
+@use "../abstracts/abstracts" as a;
 
 body {
-    background-color: v.$fondo;
-    color: v.$color-texto-principal;
-    font-family: v.$fuente-principal;
+    background-color: a.$fondo;
+
+    // Los textos heredan estos valores. Cada componente ajusta solo lo que cambia,
+    // como el peso de los títulos o el color de las descripciones.
+    color: a.$color-texto-principal;
+    font-family: a.$fuente-principal;
     font-weight: 500;
 }
