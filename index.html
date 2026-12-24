@@ -182,6 +182,39 @@
                 </article>
             </div>
         </section>
+        <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
+            <div class="contenido-contacto">
+                <div class="presentacion-contacto">
+                    <h2 class="titulo-seccion" id="titulo-contacto">Contact</h2>
+                    <p class="texto-contacto">I would love to hear about your project and how I could help. Please fill in the form, and I’ll get back to you as soon as possible.</p>
+                </div>
+
+                <!-- En esta maqueta, method="dialog" permite validar sin enviar datos a un servidor. -->
+                <form class="formulario-contacto" method="dialog">
+                    <!-- El espacio permite detectar campos vacíos con :placeholder-shown.
+                         La etiqueta visible y accesible siempre es el label. -->
+                    <div class="campo">
+                        <input class="control" id="nombre" name="nombre" type="text"
+                               autocomplete="name" placeholder=" " required>
+                        <label class="etiqueta" for="nombre">Name</label>
+                    </div>
+
+                    <div class="campo">
+                        <input class="control" id="correo" name="correo" type="email"
+                               autocomplete="email" placeholder=" " required>
+                        <label class="etiqueta" for="correo">Email</label>
+                    </div>
+
+                    <div class="campo">
+                        <textarea class="control mensaje" id="mensaje" name="mensaje"
+                                  rows="3" placeholder=" " required></textarea>
+                        <label class="etiqueta" for="mensaje">Message</label>
+                    </div>
+
+                    <button class="boton-enviar" type="submit">Send message</button>
+                </form>
+            </div>
+        </section>
     </main>
 </body>
 </html>

@@ -1,0 +1,133 @@
+@use "../abstracts/abstracts" as a;
+
+// El fondo ocupa toda la pantalla. Solo limitamos el ancho del contenido interior.
+.contacto {
+    margin-top: 80px;
+    padding: 60px 16px 87px;
+    background-color: a.$fondo-secundario;
+    background-image: url("../assets/images/anillos.svg");
+    background-repeat: no-repeat;
+    background-position-x: -343px;
+    background-position-y: 436px;
+
+    @include a.tablet() {
+        margin-top: 100px;
+        padding-bottom: 92px;
+        background-position-x: -368px;
+        background-position-y: 548px;
+    }
+
+    @include a.desktop() {
+        margin-top: 139px;
+        padding-top: 84px;
+        // Centramos los anillos y los desplazamos 660px a la izquierda
+        // para que acompañen al texto al cambiar el ancho de la pantalla.
+        background-position-x: calc(50% - 660px);
+        background-position-y: 327px;
+    }
+}
+
+.contenido-contacto {
+    display: grid;
+    gap: 50px;
+    max-width: 445px;
+    margin-inline: auto;
+
+    @include a.tablet() {
+        gap: 48px;
+    }
+
+    @include a.desktop() {
+        // El texto y el formulario conservan el ancho de tablet y se separan a los extremos.
+        max-width: 1110px;
+        grid-template-columns: repeat(2, 445px);
+        justify-content: space-between;
+    }
+}
+
+.presentacion-contacto {
+    text-align: center;
+
+    @include a.desktop() {
+        text-align: left;
+    }
+}
+
+.texto-contacto {
+    margin-top: 20px;
+    color: a.$color-texto-secundario;
+    line-height: 26px;
+
+    @include a.tablet() {
+        font-size: 18px;
+        line-height: 28px;
+    }
+
+    @include a.desktop() {
+        margin-top: 36px;
+    }
+}
+
+.formulario-contacto {
+    display: grid;
+    gap: 32px;
+}
+
+.campo {
+    position: relative;
+}
+
+.control {
+    display: block;
+    width: 100%;
+    padding: 0 24px 16px;
+    border: 0;
+    border-bottom: 1px solid a.$color-texto-principal;
+    background: transparent;
+    color: inherit;
+    // Los controles del navegador pueden usar otra fuente aunque la definamos en body.
+    font: inherit;
+    line-height: 26px;
+
+    &:focus {
+        outline: none;
+        border-color: a.$acento;
+        box-shadow: 0 1px a.$acento;
+    }
+}
+
+.mensaje {
+    min-height: 107px;
+    resize: vertical;
+}
+
+.etiqueta {
+    position: absolute;
+    top: 0;
+    left: 24px;
+    color: rgba(a.$color-texto-principal, 0.5);
+    line-height: 26px;
+    text-transform: uppercase;
+    cursor: text;
+}
+
+// El signo + selecciona la etiqueta que sigue al control. Si hay texto,
+// la etiqueta se queda arriba incluso cuando pasamos al siguiente campo.
+.control:focus + .etiqueta,
+.control:not(:placeholder-shown) + .etiqueta {
+    top: -22px;
+    color: a.$color-texto-secundario;
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.boton-enviar {
+    justify-self: end;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+    // Aplicamos el mixin después de quitar el borde nativo para conservar el subrayado.
+    @include a.button();
+}

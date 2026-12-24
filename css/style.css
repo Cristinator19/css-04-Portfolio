@@ -636,4 +636,145 @@ body {
   }
 }
 
+.contacto {
+  margin-top: 80px;
+  padding: 60px 16px 87px;
+  background-color: #242424;
+  background-image: url("../assets/images/anillos.svg");
+  background-repeat: no-repeat;
+  background-position-x: -343px;
+  background-position-y: 436px;
+}
+@media (min-width: 768px) {
+  .contacto {
+    margin-top: 100px;
+    padding-bottom: 92px;
+    background-position-x: -368px;
+    background-position-y: 548px;
+  }
+}
+@media (min-width: 1200px) {
+  .contacto {
+    margin-top: 139px;
+    padding-top: 84px;
+    background-position-x: calc(50% - 660px);
+    background-position-y: 327px;
+  }
+}
+
+.contenido-contacto {
+  display: grid;
+  gap: 50px;
+  max-width: 445px;
+  margin-inline: auto;
+}
+@media (min-width: 768px) {
+  .contenido-contacto {
+    gap: 48px;
+  }
+}
+@media (min-width: 1200px) {
+  .contenido-contacto {
+    max-width: 1110px;
+    grid-template-columns: repeat(2, 445px);
+    justify-content: space-between;
+  }
+}
+
+.presentacion-contacto {
+  text-align: center;
+}
+@media (min-width: 1200px) {
+  .presentacion-contacto {
+    text-align: left;
+  }
+}
+
+.texto-contacto {
+  margin-top: 20px;
+  color: #d9d9d9;
+  line-height: 26px;
+}
+@media (min-width: 768px) {
+  .texto-contacto {
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+@media (min-width: 1200px) {
+  .texto-contacto {
+    margin-top: 36px;
+  }
+}
+
+.formulario-contacto {
+  display: grid;
+  gap: 32px;
+}
+
+.campo {
+  position: relative;
+}
+
+.control {
+  display: block;
+  width: 100%;
+  padding: 0 24px 16px;
+  border: 0;
+  border-bottom: 1px solid #ffffff;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 26px;
+}
+.control:focus {
+  outline: none;
+  border-color: #4ee1a0;
+  box-shadow: 0 1px #4ee1a0;
+}
+
+.mensaje {
+  min-height: 107px;
+  resize: vertical;
+}
+
+.etiqueta {
+  position: absolute;
+  top: 0;
+  left: 24px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 26px;
+  text-transform: uppercase;
+  cursor: text;
+}
+
+.control:focus + .etiqueta,
+.control:not(:placeholder-shown) + .etiqueta {
+  top: -22px;
+  color: #d9d9d9;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.boton-enviar {
+  justify-self: end;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  display: inline-block;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #4ee1a0;
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: 2.3px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.boton-enviar:hover, .boton-enviar:focus-visible {
+  color: #4ee1a0;
+}
+
 /*# sourceMappingURL=style.css.map */
