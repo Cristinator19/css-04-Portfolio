@@ -1,8 +1,14 @@
 @use "variables" as v;
 
 @mixin tablet() {
-    @media (min-width: 768px) {
+    @media (min-width: v.$ancho-tablet) {
         // Sass coloca aquí el bloque de estilos que escribimos entre las llaves de @include.
+        @content;
+    }
+}
+
+@mixin desktop() {
+    @media (min-width: v.$ancho-escritorio) {
         @content;
     }
 }

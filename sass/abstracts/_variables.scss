@@ -6,3 +6,7 @@ $color-texto-principal: #ffffff;
 $color-texto-secundario: #d9d9d9;
 
 $fuente-principal: "Space Grotesk", system-ui, sans-serif;
+
+// Ancho mínimo a partir del cual se aplica cada distribución.
+$ancho-tablet: 768px;
+$ancho-escritorio: 1200px;

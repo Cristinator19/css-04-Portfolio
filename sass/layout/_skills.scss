@@ -60,7 +60,7 @@
     }
 }
 
-@media (min-width: 1200px) {
+@include m.desktop() {
     .habilidades {
         margin-top: 104px;
         padding-bottom: 140px;
