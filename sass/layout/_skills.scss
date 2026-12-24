@@ -6,6 +6,18 @@
     margin-top: 80px;
     padding: 0 16px 80px;
     background: url("../assets/images/anillos.svg") no-repeat right -344px bottom 16px;
+
+    @include m.tablet() {
+        margin-top: 60px;
+        padding: 0 32px 100px;
+        background-position: right -332px bottom 32px;
+    }
+
+    @include m.desktop() {
+        margin-top: 104px;
+        padding-bottom: 140px;
+        background-position: right -239px bottom 85px;
+    }
 }
 
 .lista-habilidades {
@@ -17,29 +29,9 @@
     padding-block: 40px;
     border-block: 1px solid v.$color-texto-principal;
     text-align: center;
-}
 
-.habilidad {
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 40px;
-    letter-spacing: -1px;
-}
-
-.experiencia {
-    color: v.$color-texto-secundario;
-    line-height: 26px;
-}
-
-@include m.tablet() {
-    .habilidades {
-        margin-top: 60px;
-        padding: 0 32px 100px;
-        background-position: right -332px bottom 32px;
-    }
-
-    .lista-habilidades {
-        // Cada div ocupa una celda y mantiene juntos el nombre y la experiencia.
+    // Los mixins anidados aplican estos cambios a la misma lista.
+    @include m.tablet() {
         grid-template-columns: repeat(2, 1fr);
         row-gap: 52px;
         padding-block: 52px 0;
@@ -47,29 +39,33 @@
         text-align: left;
     }
 
-    .habilidad {
+    @include m.desktop() {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 58px 30px;
+        padding-top: 72px;
+    }
+}
+
+.habilidad {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
+    letter-spacing: -1px;
+
+    @include m.tablet() {
         font-size: 48px;
         line-height: 56px;
         letter-spacing: -1.5px;
     }
+}
 
-    .experiencia {
+.experiencia {
+    color: v.$color-texto-secundario;
+    line-height: 26px;
+
+    @include m.tablet() {
         margin-top: 14px;
         font-size: 18px;
         line-height: 28px;
-    }
-}
-
-@include m.desktop() {
-    .habilidades {
-        margin-top: 104px;
-        padding-bottom: 140px;
-        background-position: right -239px bottom 85px;
-    }
-
-    .lista-habilidades {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 58px 30px;
-        padding-top: 72px;
     }
 }
