@@ -300,39 +300,6 @@ body {
   background: url("../assets/images/circulo.svg") no-repeat;
   pointer-events: none;
 }
-
-.retrato {
-  width: 174px;
-  height: 383px;
-  padding-top: 141px;
-  object-fit: cover;
-  object-position: center top;
-  background: linear-gradient(transparent, #242424);
-}
-
-.introduccion {
-  max-width: 343px;
-}
-
-.titulo-presentacion {
-  font-size: clamp(32px, 10.67vw, 40px);
-  line-height: 1;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-.nombre {
-  text-decoration: underline #4ee1a0 4px;
-  text-underline-offset: 6px;
-  text-decoration-skip-ink: none;
-}
-
-.descripcion {
-  margin-block: 24px;
-  color: #d9d9d9;
-  line-height: 26px;
-}
-
 @media (min-width: 768px) {
   .presentacion {
     grid-template-columns: min(100%, 1110px);
@@ -344,38 +311,6 @@ body {
   .presentacion::after {
     top: 471px;
   }
-  .retrato {
-    grid-area: 1/1;
-    justify-self: end;
-    width: min(42%, 340px);
-    height: 600px;
-    padding-top: 129px;
-    background: #242424;
-  }
-  .introduccion {
-    grid-area: 1/1;
-    justify-self: start;
-    margin: 151px 0 0 32px;
-    max-width: 450px;
-  }
-  .titulo-presentacion {
-    font-size: 72px;
-  }
-  .saludo {
-    display: block;
-  }
-  .nombre {
-    display: inline-block;
-    margin-top: 11px;
-    text-decoration-thickness: 6px;
-    text-underline-offset: 11px;
-  }
-  .descripcion {
-    max-width: 420px;
-    margin-block: 66px 34px;
-    font-size: 18px;
-    line-height: 28px;
-  }
 }
 @media (min-width: 1200px) {
   .presentacion {
@@ -385,29 +320,119 @@ body {
     top: 521px;
     right: calc(50% - 175px);
   }
+}
+
+.retrato {
+  width: 174px;
+  height: 383px;
+  padding-top: 141px;
+  object-fit: cover;
+  object-position: center top;
+  background: linear-gradient(transparent, #242424);
+}
+@media (min-width: 768px) {
+  .retrato {
+    grid-area: 1/1;
+    justify-self: end;
+    width: min(42%, 340px);
+    height: 600px;
+    padding-top: 129px;
+    background: #242424;
+  }
+}
+@media (min-width: 1200px) {
   .retrato {
     width: 445px;
     height: 720px;
     padding-top: 142px;
   }
+}
+
+.introduccion {
+  max-width: 343px;
+}
+@media (min-width: 768px) {
+  .introduccion {
+    grid-area: 1/1;
+    justify-self: start;
+    margin: 151px 0 0 32px;
+    max-width: 450px;
+  }
+}
+@media (min-width: 1200px) {
   .introduccion {
     margin: 198px 0 0;
     max-width: 715px;
   }
+}
+
+.titulo-presentacion {
+  font-size: clamp(32px, 10.67vw, 40px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+@media (min-width: 768px) {
+  .titulo-presentacion {
+    font-size: 72px;
+  }
+}
+@media (min-width: 1200px) {
   .titulo-presentacion {
     font-size: 88px;
   }
+}
+
+@media (min-width: 768px) {
+  .saludo {
+    display: block;
+  }
+}
+@media (min-width: 1200px) {
   .saludo {
     display: inline;
   }
+}
+
+.nombre {
+  text-decoration: underline #4ee1a0 4px;
+  text-underline-offset: 6px;
+  text-decoration-skip-ink: none;
+}
+@media (min-width: 768px) {
+  .nombre {
+    display: inline-block;
+    margin-top: 11px;
+    text-decoration-thickness: 6px;
+    text-underline-offset: 11px;
+  }
+}
+@media (min-width: 1200px) {
   .nombre {
     margin-top: 0;
     text-underline-offset: 14px;
   }
+}
+
+.descripcion {
+  margin-block: 24px;
+  color: #d9d9d9;
+  line-height: 26px;
+}
+@media (min-width: 768px) {
+  .descripcion {
+    max-width: 420px;
+    margin-block: 66px 34px;
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+@media (min-width: 1200px) {
   .descripcion {
     margin-block: 43px 66px;
   }
 }
+
 .habilidades {
   margin-top: 80px;
   padding: 0 16px 80px;

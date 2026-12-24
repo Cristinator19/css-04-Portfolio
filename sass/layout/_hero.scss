@@ -1,4 +1,4 @@
-@use "../abstracts/variables" as v;
+@use "../abstracts/abstracts" as a;
 
 .presentacion {
     position: relative;
@@ -21,44 +21,8 @@
         background: url("../assets/images/circulo.svg") no-repeat;
         pointer-events: none;
     }
-}
 
-.retrato {
-    width: 174px;
-    height: 383px;
-    // Reservamos la parte superior para la marca y las redes.
-    padding-top: 141px;
-    object-fit: cover;
-    // Si hay que recortar la imagen, conservamos la cabeza completa.
-    object-position: center top;
-    background: linear-gradient(transparent, v.$fondo-secundario);
-}
-
-.introduccion {
-    max-width: 343px;
-}
-
-.titulo-presentacion {
-    font-size: clamp(32px, 10.67vw, 40px);
-    line-height: 1;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-}
-
-.nombre {
-    text-decoration: underline v.$acento 4px;
-    text-underline-offset: 6px;
-    text-decoration-skip-ink: none;
-}
-
-.descripcion {
-    margin-block: 24px;
-    color: v.$color-texto-secundario;
-    line-height: 26px;
-}
-
-@media (min-width: 768px) {
-    .presentacion {
+    @include a.tablet() {
         // Ambos elementos ocupan la misma celda. Cada uno se alinea a un lado.
         grid-template-columns: min(100%, 1110px);
         justify-content: center;
@@ -71,47 +35,8 @@
         }
     }
 
-    .retrato {
-        grid-area: 1 / 1;
-        justify-self: end;
-        width: min(42%, 340px);
-        height: 600px;
-        padding-top: 129px;
-        background: v.$fondo-secundario;
-    }
-
-    .introduccion {
-        grid-area: 1 / 1;
-        justify-self: start;
-        margin: 151px 0 0 32px;
-        max-width: 450px;
-    }
-
-    .titulo-presentacion {
-        font-size: 72px;
-    }
-
-    .saludo {
-        display: block;
-    }
-
-    .nombre {
-        display: inline-block;
-        margin-top: 11px;
-        text-decoration-thickness: 6px;
-        text-underline-offset: 11px;
-    }
-
-    .descripcion {
-        max-width: 420px;
-        margin-block: 66px 34px;
-        font-size: 18px;
-        line-height: 28px;
-    }
-}
-
-@media (min-width: 1200px) {
-    .presentacion {
+    // En escritorio el círculo se sitúa sobre el borde izquierdo del retrato.
+    @include a.desktop() {
         background-position: left calc(50% - 555px) top 133px;
 
         &::after {
@@ -119,32 +44,110 @@
             right: calc(50% - 175px);
         }
     }
+}
 
-    .retrato {
+.retrato {
+    width: 174px;
+    height: 383px;
+    // Reservamos la parte superior para la marca y las redes.
+    padding-top: 141px;
+    object-fit: cover;
+    // Si hay que recortar la imagen, conservamos la cabeza completa.
+    object-position: center top;
+    background: linear-gradient(transparent, a.$fondo-secundario);
+
+    @include a.tablet() {
+        grid-area: 1 / 1;
+        justify-self: end;
+        width: min(42%, 340px);
+        height: 600px;
+        padding-top: 129px;
+        background: a.$fondo-secundario;
+    }
+
+    // En escritorio conservamos la alineación a la derecha que ya definimos para tablet.
+    @include a.desktop() {
         width: 445px;
         height: 720px;
         padding-top: 142px;
     }
+}
 
-    .introduccion {
+.introduccion {
+    max-width: 343px;
+
+    @include a.tablet() {
+        grid-area: 1 / 1;
+        justify-self: start;
+        margin: 151px 0 0 32px;
+        max-width: 450px;
+    }
+
+    @include a.desktop() {
         margin: 198px 0 0;
         max-width: 715px;
     }
+}
 
-    .titulo-presentacion {
+.titulo-presentacion {
+    font-size: clamp(32px, 10.67vw, 40px);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+
+    @include a.tablet() {
+        font-size: 72px;
+    }
+
+    @include a.desktop() {
         font-size: 88px;
     }
+}
 
-    .saludo {
-        display: inline;
+.saludo {
+    // Solo en tablet forzamos un salto de línea después de «Nice to».
+    @include a.tablet() {
+        display: block;
     }
 
-    .nombre {
+    // Al volver a inline, «Nice to» comparte línea con «meet you!» en escritorio.
+    @include a.desktop() {
+        display: inline;
+    }
+}
+
+.nombre {
+    text-decoration: underline a.$acento 4px;
+    text-underline-offset: 6px;
+    text-decoration-skip-ink: none;
+
+    @include a.tablet() {
+        display: inline-block;
+        margin-top: 11px;
+        text-decoration-thickness: 6px;
+        text-underline-offset: 11px;
+    }
+
+    @include a.desktop() {
         margin-top: 0;
         text-underline-offset: 14px;
     }
+}
 
-    .descripcion {
+.descripcion {
+    margin-block: 24px;
+    color: a.$color-texto-secundario;
+    line-height: 26px;
+
+    @include a.tablet() {
+        max-width: 420px;
+        margin-block: 66px 34px;
+        font-size: 18px;
+        line-height: 28px;
+    }
+
+    // La tipografía de tablet se mantiene en escritorio. Solo cambian los márgenes.
+    @include a.desktop() {
         margin-block: 43px 66px;
     }
 }
