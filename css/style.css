@@ -220,6 +220,34 @@ body {
   mask-image: url("../assets/icons/twitter.svg");
 }
 
+.barra-social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1110px;
+  margin-inline: auto;
+}
+@media (min-width: 768px) {
+  .barra-social {
+    flex-direction: row;
+    justify-content: space-between;
+    width: calc(100% - 60px);
+  }
+}
+
+.marca {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.75px;
+}
+@media (min-width: 768px) {
+  .marca {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+}
+
 .enlace-subrayado {
   display: inline-block;
   padding-bottom: 10px;
@@ -309,19 +337,11 @@ body {
   bottom: auto;
   left: 0;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   gap: 10px;
   padding-top: 20px;
-  max-width: 1110px;
-  margin-inline: auto;
 }
 @media (min-width: 768px) {
   .cabecera {
-    flex-direction: row;
-    justify-content: space-between;
-    width: calc(100% - 60px);
     padding-top: 24px;
   }
 }
@@ -331,19 +351,6 @@ body {
   }
   .cabecera .redes {
     margin-right: 20px;
-  }
-}
-
-.marca {
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 32px;
-  letter-spacing: -0.75px;
-}
-@media (min-width: 768px) {
-  .marca {
-    font-size: 32px;
-    letter-spacing: -1px;
   }
 }
 
@@ -804,6 +811,34 @@ body {
 }
 .boton-enviar:hover, .boton-enviar:focus-visible {
   color: #4ee1a0;
+}
+
+.pie {
+  background-color: #242424;
+  padding-inline: 16px;
+}
+.pie .barra-social {
+  border-top: 1px solid #ffffff;
+  gap: 7px;
+  padding-block: 39px 49px;
+}
+@media (min-width: 768px) {
+  .pie .barra-social {
+    padding-block: 25px 33px;
+  }
+}
+@media (min-width: 1200px) {
+  .pie .barra-social {
+    padding-block: 41px 86px;
+  }
+}
+@media (min-width: 768px) {
+  .pie {
+    padding-inline: 0;
+  }
+  .pie .redes {
+    margin-right: -10px;
+  }
 }
 
 /*# sourceMappingURL=style.css.map */

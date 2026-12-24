@@ -1,0 +1,30 @@
+@use "../abstracts/abstracts" as a;
+
+// La cabecera y el pie comparten la distribución de la marca y las redes.
+// Cada uno define por separado su posición y sus espacios verticales.
+.barra-social {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1110px;
+    margin-inline: auto;
+
+    @include a.tablet() {
+        flex-direction: row;
+        justify-content: space-between;
+        width: calc(100% - 60px);
+    }
+}
+
+.marca {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+    letter-spacing: -0.75px;
+
+    // En escritorio se mantienen el tamaño y el espaciado de tablet.
+    @include a.tablet() {
+        font-size: 32px;
+        letter-spacing: -1px;
+    }
+}

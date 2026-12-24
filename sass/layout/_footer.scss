@@ -1,0 +1,35 @@
+@use "../abstracts/abstracts" as a;
+
+.pie {
+    // El fondo continúa el de contacto. La línea solo ocupa el ancho de la barra.
+    background-color: a.$fondo-secundario;
+    padding-inline: 16px;
+
+    .barra-social {
+        border-top: 1px solid a.$color-texto-principal;
+        gap: 7px;
+        padding-block: 39px 49px;
+
+        @include a.tablet() {
+            padding-block: 25px 33px;
+        }
+
+        // En escritorio conservamos la fila de tablet y ampliamos el espacio vertical.
+        @include a.desktop() {
+            padding-block: 41px 86px;
+        }
+    }
+
+    @include a.tablet() {
+        // Quitamos los 16px de cada lado que dimos a .pie en móvil.
+        // En tablet, .barra-social ya deja 30px a cada lado desde _social.scss.
+        // Si mantenemos ambos espacios, sumarían 46px por lado.
+        padding-inline: 0;
+
+        // Compensamos los 10px entre el borde del enlace de 44px y el icono de 24px.
+        // Así el último dibujo queda alineado con el extremo de la línea.
+        .redes {
+            margin-right: -10px;
+        }
+    }
+}

@@ -8,19 +8,10 @@
     bottom: auto;
     left: 0;
     z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     gap: 10px;
     padding-top: 20px;
-    max-width: 1110px;
-    margin-inline: auto;
 
-    // Cuando hay espacio, el nombre y las redes comparten la misma fila.
     @include a.tablet() {
-        flex-direction: row;
-        justify-content: space-between;
-        width: calc(100% - 60px);
         padding-top: 24px;
     }
 
@@ -32,19 +23,5 @@
         .redes {
             margin-right: 20px;
         }
-    }
-}
-
-.marca {
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 32px;
-    letter-spacing: -0.75px;
-
-    // No necesitamos @include a.desktop() porque la marca conserva
-    // el tamaño y el espaciado de las letras que definimos para tablet.
-    @include a.tablet() {
-        font-size: 32px;
-        letter-spacing: -1px;
     }
 }
