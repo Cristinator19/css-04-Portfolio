@@ -1,0 +1,59 @@
+@use "../abstracts/abstracts" as a;
+
+.proyectos {
+    width: calc(100% - 32px);
+    max-width: 1110px;
+    margin-inline: auto;
+
+    @include a.tablet() {
+        // Dejamos 30px a cada lado hasta alcanzar el ancho máximo del contenido.
+        width: calc(100% - 60px);
+    }
+}
+
+.cabecera-proyectos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+
+    @include a.tablet() {
+        margin-bottom: 60px;
+    }
+
+    @include a.desktop() {
+        margin-bottom: 80px;
+    }
+}
+
+.titulo-seccion {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+
+    @include a.tablet() {
+        font-size: 72px;
+    }
+
+    @include a.desktop() {
+        font-size: 88px;
+    }
+}
+
+.lista-proyectos {
+    display: grid;
+    gap: 40px;
+
+    @include a.tablet() {
+        // Reservamos la segunda columna aunque de momento solo haya una tarjeta.
+        grid-template-columns: repeat(2, 1fr);
+        gap: 60px 24px;
+    }
+
+    @include a.desktop() {
+        gap: 69px 30px;
+    }
+}

@@ -220,7 +220,7 @@ body {
   mask-image: url("../assets/icons/twitter.svg");
 }
 
-.enlace-contacto {
+.enlace-subrayado {
   display: inline-block;
   padding-bottom: 10px;
   border-bottom: 2px solid #4ee1a0;
@@ -231,10 +231,77 @@ body {
   text-decoration: none;
   text-transform: uppercase;
 }
-.enlace-contacto:hover, .enlace-contacto:focus-visible {
+.enlace-subrayado:hover, .enlace-subrayado:focus-visible {
   color: #4ee1a0;
 }
 
+.tarjeta-proyecto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+.imagen-proyecto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 343/253;
+  object-fit: cover;
+}
+@media (min-width: 768px) {
+  .imagen-proyecto {
+    aspect-ratio: 342/253;
+  }
+}
+@media (min-width: 1200px) {
+  .imagen-proyecto {
+    aspect-ratio: 540/400;
+  }
+}
+
+.nombre-proyecto {
+  margin-top: 20px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  text-transform: uppercase;
+}
+
+.tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 7px;
+  color: #d9d9d9;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.acciones-proyecto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  .imagen-proyecto,
+  .acciones-proyecto {
+    grid-area: 1/1;
+  }
+  .acciones-proyecto {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    opacity: 0;
+  }
+  .tarjeta-proyecto:hover .acciones-proyecto,
+  .tarjeta-proyecto:focus-within .acciones-proyecto {
+    opacity: 1;
+  }
+}
 .cabecera {
   position: absolute;
   top: 0;
@@ -503,6 +570,69 @@ body {
     margin-top: 14px;
     font-size: 18px;
     line-height: 28px;
+  }
+}
+
+.proyectos {
+  width: calc(100% - 32px);
+  max-width: 1110px;
+  margin-inline: auto;
+}
+@media (min-width: 768px) {
+  .proyectos {
+    width: calc(100% - 60px);
+  }
+}
+
+.cabecera-proyectos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+@media (min-width: 768px) {
+  .cabecera-proyectos {
+    margin-bottom: 60px;
+  }
+}
+@media (min-width: 1200px) {
+  .cabecera-proyectos {
+    margin-bottom: 80px;
+  }
+}
+
+.titulo-seccion {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+@media (min-width: 768px) {
+  .titulo-seccion {
+    font-size: 72px;
+  }
+}
+@media (min-width: 1200px) {
+  .titulo-seccion {
+    font-size: 88px;
+  }
+}
+
+.lista-proyectos {
+  display: grid;
+  gap: 40px;
+}
+@media (min-width: 768px) {
+  .lista-proyectos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px 24px;
+  }
+}
+@media (min-width: 1200px) {
+  .lista-proyectos {
+    gap: 69px 30px;
   }
 }
 
