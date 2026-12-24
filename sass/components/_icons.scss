@@ -1,8 +1,13 @@
-@use "../abstracts/variables" as v;
+@use "../abstracts/abstracts" as a;
 
 .redes {
     display: flex;
     gap: 2px;
+
+    // En escritorio se mantiene la separación de tablet entre los enlaces.
+    @include a.tablet() {
+        gap: 12px;
+    }
 }
 
 .enlace-social {
@@ -12,12 +17,12 @@
     justify-content: center;
     width: 44px;
     height: 44px;
-    color: v.$color-texto-principal;
+    color: a.$color-texto-principal;
 
     // El símbolo & representa al enlace en ambos estados.
     &:hover,
     &:focus-visible {
-        color: v.$acento;
+        color: a.$acento;
     }
 }
 
@@ -32,30 +37,17 @@
     mask-repeat: no-repeat;
     mask-size: contain;
 
-    &--github {
-        mask-image: url("../assets/icons/github.svg");
-    }
-
-    &--frontend-mentor {
-        mask-image: url("../assets/icons/frontend-mentor.svg");
-    }
-
-    &--linkedin {
-        mask-image: url("../assets/icons/linkedin.svg");
-    }
-
-    &--twitter {
-        mask-image: url("../assets/icons/twitter.svg");
-    }
-}
-
-@media (min-width: 768px) {
-    .redes {
-        gap: 12px;
-    }
-
-    .icono-social {
+    // Desde tablet crece el dibujo, pero la zona pulsable sigue midiendo 44 × 44 px.
+    @include a.tablet() {
         width: 24px;
         height: 24px;
+    }
+
+    // Cada nombre coincide con el sufijo de la clase en el HTML y con el archivo SVG.
+    // Por ejemplo, "github" genera .icono-social--github y la ruta a github.svg.
+    @each $red in github, frontend-mentor, linkedin, twitter {
+        &--#{$red} {
+            mask-image: url("../assets/icons/#{$red}.svg");
+        }
     }
 }

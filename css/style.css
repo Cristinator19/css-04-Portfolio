@@ -175,6 +175,11 @@ body {
   display: flex;
   gap: 2px;
 }
+@media (min-width: 768px) {
+  .redes {
+    gap: 12px;
+  }
+}
 
 .enlace-social {
   display: inline-flex;
@@ -196,6 +201,12 @@ body {
   mask-repeat: no-repeat;
   mask-size: contain;
 }
+@media (min-width: 768px) {
+  .icono-social {
+    width: 24px;
+    height: 24px;
+  }
+}
 .icono-social--github {
   mask-image: url("../assets/icons/github.svg");
 }
@@ -209,15 +220,6 @@ body {
   mask-image: url("../assets/icons/twitter.svg");
 }
 
-@media (min-width: 768px) {
-  .redes {
-    gap: 12px;
-  }
-  .icono-social {
-    width: 24px;
-    height: 24px;
-  }
-}
 .enlace-contacto {
   display: inline-block;
   padding-bottom: 10px;
