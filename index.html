@@ -195,20 +195,26 @@
                          La etiqueta visible y accesible siempre es el label. -->
                     <div class="campo">
                         <input class="control" id="nombre" name="nombre" type="text"
-                               autocomplete="name" placeholder=" " required>
+                               autocomplete="name" placeholder=" " required aria-describedby="error-nombre">
                         <label class="etiqueta" for="nombre">Name</label>
+                        <p class="error-campo" id="error-nombre">Please enter your name.</p>
                     </div>
 
                     <div class="campo">
                         <input class="control" id="correo" name="correo" type="email"
-                               autocomplete="email" placeholder=" " required>
+                               autocomplete="email" placeholder=" " required aria-describedby="error-correo">
                         <label class="etiqueta" for="correo">Email</label>
+                        <p class="error-campo" id="error-correo">
+                            <span class="correo-vacio">Please enter your email.</span>
+                            <span class="correo-incorrecto">Sorry, invalid format here</span>
+                        </p>
                     </div>
 
                     <div class="campo">
                         <textarea class="control mensaje" id="mensaje" name="mensaje"
-                                  rows="3" placeholder=" " required></textarea>
+                                  rows="3" placeholder=" " required aria-describedby="error-mensaje"></textarea>
                         <label class="etiqueta" for="mensaje">Message</label>
+                        <p class="error-campo" id="error-mensaje">Please enter a message.</p>
                     </div>
 
                     <button class="boton-enviar" type="submit">Send message</button>

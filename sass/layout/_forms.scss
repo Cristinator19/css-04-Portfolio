@@ -94,6 +94,22 @@
         border-color: a.$acento;
         box-shadow: 0 1px a.$acento;
     }
+
+    // :invalid también coincide con los campos obligatorios al abrir la página.
+    // :user-invalid espera a que el navegador detecte una interacción o un intento de envío.
+    &:user-invalid {
+        padding-right: 36px;
+        border-color: a.$color-error;
+        background-image: url("../assets/icons/error.svg");
+        background-repeat: no-repeat;
+        background-position-x: right;
+        background-position-y: 1px;
+
+        // Conservamos el indicador de foco mientras se corrige el error.
+        &:focus {
+            box-shadow: 0 1px a.$color-error;
+        }
+    }
 }
 
 .mensaje {
@@ -119,6 +135,27 @@
     color: a.$color-texto-secundario;
     font-size: 12px;
     line-height: 18px;
+}
+
+.error-campo {
+    display: none;
+    margin-top: 5px;
+    color: a.$color-error;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: right;
+}
+
+// Cada + avanza al siguiente elemento del HTML. Pasamos del campo a
+// su etiqueta y de la etiqueta al mensaje de error.
+.control:user-invalid + .etiqueta + .error-campo {
+    display: block;
+}
+
+// El correo puede fallar por dos motivos. Ocultamos el aviso que no corresponde.
+.control:placeholder-shown + .etiqueta + .error-campo .correo-incorrecto,
+.control:not(:placeholder-shown) + .etiqueta + .error-campo .correo-vacio {
+    display: none;
 }
 
 .boton-enviar {
