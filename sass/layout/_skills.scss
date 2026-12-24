@@ -1,4 +1,5 @@
 @use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as m;
 
 // El fondo llega al borde de la pantalla, pero la lista tiene márgenes laterales.
 .habilidades {
@@ -30,7 +31,7 @@
     line-height: 26px;
 }
 
-@media (min-width: 768px) {
+@include m.tablet() {
     .habilidades {
         margin-top: 60px;
         padding: 0 32px 100px;
