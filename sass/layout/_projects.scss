@@ -48,7 +48,7 @@
     gap: 40px;
 
     @include a.tablet() {
-        // Reservamos la segunda columna aunque de momento solo haya una tarjeta.
+        // Desde tablet, Grid reparte las tarjetas en dos columnas siguiendo el orden del HTML.
         grid-template-columns: repeat(2, 1fr);
         gap: 60px 24px;
     }

@@ -37,6 +37,7 @@
     color: a.$color-texto-secundario;
     font-size: 18px;
     line-height: 28px;
+    text-transform: uppercase;
 }
 
 .acciones-proyecto {
@@ -65,10 +66,15 @@
             opacity: 0;
         }
 
-        // Con Tab, el panel aparece al enfocar cualquiera de sus enlaces.
-        .tarjeta-proyecto:hover .acciones-proyecto,
-        .tarjeta-proyecto:focus-within .acciones-proyecto {
-            opacity: 1;
+        // Cada tarjeta muestra solo sus acciones cuando el ratón está encima
+        // o cuando uno de sus enlaces recibe el foco al navegar con Tab.
+        .tarjeta-proyecto {
+            &:hover,
+            &:focus-within {
+                .acciones-proyecto {
+                    opacity: 1;
+                }
+            }
         }
     }
 }

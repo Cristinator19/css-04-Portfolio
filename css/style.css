@@ -274,6 +274,7 @@ body {
   color: #d9d9d9;
   font-size: 18px;
   line-height: 28px;
+  text-transform: uppercase;
 }
 
 .acciones-proyecto {
@@ -297,8 +298,7 @@ body {
     background-color: rgba(0, 0, 0, 0.75);
     opacity: 0;
   }
-  .tarjeta-proyecto:hover .acciones-proyecto,
-  .tarjeta-proyecto:focus-within .acciones-proyecto {
+  .tarjeta-proyecto:hover .acciones-proyecto, .tarjeta-proyecto:focus-within .acciones-proyecto {
     opacity: 1;
   }
 }
