@@ -20,6 +20,7 @@
 }
 
 .lista-habilidades {
+    // Cada div agrupa una habilidad y sus años de experiencia en la misma celda.
     display: grid;
     grid-template-columns: 1fr;
     row-gap: 25px;
@@ -29,7 +30,7 @@
     border-block: 1px solid a.$color-texto-principal;
     text-align: center;
 
-    // Los mixins anidados aplican estos cambios a la misma lista.
+    // Desde tablet solo se conserva la línea superior que separa la lista de la presentación.
     @include a.tablet() {
         grid-template-columns: repeat(2, 1fr);
         row-gap: 52px;
@@ -38,6 +39,7 @@
         text-align: left;
     }
 
+    // La alineación a la izquierda de tablet sigue vigente al pasar a tres columnas.
     @include a.desktop() {
         grid-template-columns: repeat(3, 1fr);
         gap: 58px 30px;
@@ -45,6 +47,8 @@
     }
 }
 
+// Tanto .habilidad como .experiencia mantienen en escritorio la tipografía de tablet.
+// Por eso ninguno de los dos selectores necesita @include a.desktop().
 .habilidad {
     font-size: 32px;
     font-weight: 700;
