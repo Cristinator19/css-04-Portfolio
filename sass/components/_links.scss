@@ -1,5 +1,6 @@
-@use "../abstracts/mixins" as m;
+@use "../abstracts/abstracts" as a;
 
 .enlace-contacto {
-    @include m.button();
+    // Sin argumentos, el subrayado, el hover y el foco usan el color de acento del portfolio.
+    @include a.button();
 }
