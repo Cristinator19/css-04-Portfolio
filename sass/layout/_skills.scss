@@ -1,5 +1,4 @@
-@use "../abstracts/variables" as v;
-@use "../abstracts/mixins" as m;
+@use "../abstracts/abstracts" as a;
 
 // El fondo llega al borde de la pantalla, pero la lista tiene márgenes laterales.
 .habilidades {
@@ -7,13 +6,13 @@
     padding: 0 16px 80px;
     background: url("../assets/images/anillos.svg") no-repeat right -344px bottom 16px;
 
-    @include m.tablet() {
+    @include a.tablet() {
         margin-top: 60px;
         padding: 0 32px 100px;
         background-position: right -332px bottom 32px;
     }
 
-    @include m.desktop() {
+    @include a.desktop() {
         margin-top: 104px;
         padding-bottom: 140px;
         background-position: right -239px bottom 85px;
@@ -27,11 +26,11 @@
     max-width: 1110px;
     margin-inline: auto;
     padding-block: 40px;
-    border-block: 1px solid v.$color-texto-principal;
+    border-block: 1px solid a.$color-texto-principal;
     text-align: center;
 
     // Los mixins anidados aplican estos cambios a la misma lista.
-    @include m.tablet() {
+    @include a.tablet() {
         grid-template-columns: repeat(2, 1fr);
         row-gap: 52px;
         padding-block: 52px 0;
@@ -39,7 +38,7 @@
         text-align: left;
     }
 
-    @include m.desktop() {
+    @include a.desktop() {
         grid-template-columns: repeat(3, 1fr);
         gap: 58px 30px;
         padding-top: 72px;
@@ -52,7 +51,7 @@
     line-height: 40px;
     letter-spacing: -1px;
 
-    @include m.tablet() {
+    @include a.tablet() {
         font-size: 48px;
         line-height: 56px;
         letter-spacing: -1.5px;
@@ -60,10 +59,10 @@
 }
 
 .experiencia {
-    color: v.$color-texto-secundario;
+    color: a.$color-texto-secundario;
     line-height: 26px;
 
-    @include m.tablet() {
+    @include a.tablet() {
         margin-top: 14px;
         font-size: 18px;
         line-height: 28px;
